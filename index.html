@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>On-Page SEO AI Tool</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <h1>On-Page SEO AI Tool</h1>
+      <p>Your AI-powered digital strategist for SEO analysis, trend discovery, and in-depth website reports.</p>
+    </header>
+    <form id="seo-form">
+      <div class="input-group">
+        <label for="url-input">Webpage URL</label>
+        <input type="url" id="url-input" placeholder="https://example.com/page" required>
+      </div>
+      <div class="input-group">
+        <label for="keyword-input">
+          Target Keywords (for SEO Analysis)
+          <span id="keyword-count-display"></span>
+        </label>
+        <div class="keywords-input-container">
+          <div id="keyword-tags-container"></div>
+          <input type="text" id="keyword-input" placeholder="Type a keyword and press Enter or use commas...">
+        </div>
+         <small>Enter one or more keywords to run a detailed on-page analysis against them. Max 5 keywords.</small>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="competitor-checkbox">
+        <label for="competitor-checkbox">Run Competitive Analysis (vs. Top 3)</label>
+        <small>Uses Google Search to find and analyze top competitors for the first keyword. This is a powerful, in-depth analysis.</small>
+      </div>
+      <div class="button-group">
+        <button type="submit" id="analyze-button">Analyze SEO</button>
+        <button type="button" id="backlink-button">Analyze Backlinks</button>
+        <button type="button" id="find-trends-button">Find Trending Keywords</button>
+        <button type="button" id="keyword-ideas-button">Suggest Keyword Ideas</button>
+        <button type="button" id="report-button">Generate Website Report</button>
+      </div>
+    </form>
+    <div id="loading-indicator" class="hidden">
+      <div class="spinner"></div>
+      <p>Analyzing... this may take a moment.</p>
+    </div>
+    <section id="backlink-results-container" aria-live="polite"></section>
+    <section id="keyword-suggestions-container" aria-live="polite"></section>
+    <section id="competitor-results-container" aria-live="polite"></section>
+    <section id="trends-results-container" aria-live="polite"></section>
+    <section id="report-results-container" aria-live="polite"></section>
+    <section id="seo-results-container" aria-live="polite"></section>
+  </main>
+  <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai"
+      }
+    }
+  </script>
+  <script type="module" src="index.tsx"></script>
+</body>
+</html>
